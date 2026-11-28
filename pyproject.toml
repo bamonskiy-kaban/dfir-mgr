@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manage-dfir"
+version = "0.3.0"
+description = "Local DFIR workflow for an individual Evidence directory"
+requires-python = ">=3.11"
+dependencies = [
+    "dissect>=3.22",
+    "duckdb>=1.5,<2",
+]
+
+[project.scripts]
+dfir = "manage_dfir.cli:main"
+manage-dfir = "manage_dfir.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
