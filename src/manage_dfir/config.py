@@ -126,8 +126,7 @@ PARSERS = {
 }
 
 EXCLUDE_KEYS = (
-    "hostname", "domain", "_source", "_classification", "_generated", "_version",
-    "_type", "_recorddescriptor",
+    "hostname", "domain", "_source", "_classification", "_generated", "_version", "_recorddescriptor",
 )
 
 

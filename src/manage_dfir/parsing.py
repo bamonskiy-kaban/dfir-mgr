@@ -47,7 +47,7 @@ def _check_stop():
 def _encode_event(event, packer, encode):
     payload = packer.pack_obj(event)
     for key in EXCLUDE_KEYS:
-        payload.pop(key)
+        payload.pop(key, None)
     if not payload.get("ts"):
         payload["ts"] = "1970-01-01T00:00:00.000000"
     return encode(payload) + "\n"
