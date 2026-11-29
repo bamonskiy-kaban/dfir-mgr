@@ -45,7 +45,7 @@ def init_evidence(evidence: Path, target_path: Path) -> None:
                 "version", "timezone", "ips", "language",
             ]
             for field in fields:
-                base[field] = optional(field, lambda attr: getattr(target, attr), None)
+                base[field] = optional(field, lambda attr=field: getattr(target, attr), None)
             saved_target = target_path.relative_to(evidence) if target_path.is_relative_to(evidence) else target_path
             description = {
                 "target": str(saved_target),
