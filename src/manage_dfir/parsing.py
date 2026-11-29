@@ -46,6 +46,8 @@ def _check_stop():
 
 def _encode_event(event, packer, encode):
     payload = packer.pack_obj(event)
+    for key in EXCLUDE_KEYS:
+        payload.pop(key)
     if not payload.get("ts"):
         payload["ts"] = "1970-01-01T00:00:00.000000"
     return encode(payload) + "\n"
@@ -53,17 +55,14 @@ def _encode_event(event, packer, encode):
 
 def _write_records(records, output):
     from flow.record import JsonRecordPacker, iter_timestamped_records
-    from flow.record.stream import RecordFieldRewriter
 
     packer = JsonRecordPacker(pack_descriptors=False)
     encode = json.JSONEncoder(default=packer.pack_obj).encode
-    rewriter = RecordFieldRewriter(exclude=EXCLUDE_KEYS)
     for index, record in enumerate(records):
         if index % 1024 == 0:
             _check_stop()
         for event in iter_timestamped_records(record):
-            rec = rewriter.rewrite(event)
-            output.write(_encode_event(rec, packer, encode))
+            output.write(_encode_event(event, packer, encode))
 
 
 def _run_dissect(name, target_path, output, log):
