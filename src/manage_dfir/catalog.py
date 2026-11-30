@@ -58,17 +58,16 @@ def import_result(evidence: Path, parser: Parser, *, empty: bool) -> str:
     import duckdb
 
     database = evidence / "work" / "data.duckdb"
-    table = identifier(parser.table_name)
     if empty:
         if database.is_file():
             with duckdb.connect(str(database)) as connection:
-                connection.execute(f"DROP TABLE IF EXISTS {table_name(table)}")
+                connection.execute(f"DROP TABLE IF EXISTS {table_name(parser.table_name)}")
         parser.output.unlink(missing_ok=True)
         return "empty"
 
     database.parent.mkdir(parents=True, exist_ok=True)
     with duckdb.connect(str(database)) as connection:
-        _dissect_compact_table(connection, parser, table)
+        _dissect_compact_table(connection, parser, parser.table_name)
         if parser.pinned_columns:
-            _pinned_columns_view(connection, parser, table)
+            _pinned_columns_view(connection, parser, parser.table_name)
     return "loaded"
