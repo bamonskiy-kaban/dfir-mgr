@@ -72,7 +72,7 @@ def load_timeline(evidence: Path):
 
         select_statements = [f'SELECT * FROM "{t}"' for t in gf_tables]
         union_query = " UNION ALL BY NAME ".join(select_statements)
-        connection.execute(f"CREATE OR REPLACE VIEW view_timeline AS {union_query} ORDER ts")
+        connection.execute(f"CREATE OR REPLACE VIEW view_timeline AS {union_query} ORDER BY ts")
 
 
 def import_result(evidence: Path, parser: Parser, *, empty: bool) -> str:
