@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     from .config import get_parsers, make_parser
     from .description import check_target, init_evidence, read_description
     from .parsing import run_parsers
+    from .catalog import load_timeline
 
     parser = argparse.ArgumentParser(prog="dfir", description="Process a local Evidence directory")
     config_help = "PARSERS configuration file, relative to the Evidence root"
@@ -49,6 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("triage", help="Run the Dissect functions configured for the target OS")
     run = commands.add_parser("run", help="Run one Dissect function and import its records")
     run.add_argument("function", help="Dissect function name, e.g. walkfs or browser.history")
+    commands.add_parser("timeline", help="Creates common timeline VIEW in database as union of all valid gf_* tables")
     args = parser.parse_args(argv)
 
     try:
@@ -61,6 +63,11 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "init":
                 init_evidence(evidence, check_target(target))
                 return 0
+
+            if args.command == "timeline":
+                load_timeline(evidence)
+                return 0
+
             target, os_name = read_description(evidence)
             single = args.command == "run"
             parsers = get_parsers(evidence, os_name, require_profile=not single)

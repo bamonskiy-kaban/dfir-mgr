@@ -10,10 +10,6 @@ def staged_file(output: Path):
         yield Path(directory) / output.name
 
 
-def identifier(name: str) -> str:
-    return '"' + name.replace('"', '""') + '"'
-
-
 def literal(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
 
@@ -24,3 +20,7 @@ def table_name(table: str) -> str:
 
 def view_name(table: str) -> str:
     return f"view_{table}"
+
+
+def get_database(evidence: Path):
+    return evidence / "work" / "artifacts.duckdb"

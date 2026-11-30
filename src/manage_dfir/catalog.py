@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from .config import Parser
-from .utils import identifier, literal, table_name, view_name
+from .utils import literal, table_name, view_name, get_database
 
 
 def _pinned_columns_view(connection, parser, table):
@@ -57,10 +57,28 @@ def _dissect_compact_table(connection, parser, table):
     )
 
 
+def load_timeline(evidence: Path):
+    import duckdb
+
+    database = get_database(evidence)
+    if not database.is_file():
+        raise ValueError(f"Database file [{database.as_posix()}] is not presented")
+
+    with duckdb.connect(str(database)) as connection:
+        tables = [row[0] for row in connection.execute('SHOW TABLES').fetchall()]
+        gf_tables = [table for table in tables if table.startswith('gf_')]
+        if not gf_tables:
+            raise ValueError(f"No valid timeline tables in DB [{database.as_posix()}]")
+
+        select_statements = [f'SELECT * FROM "{t}"' for t in gf_tables]
+        union_query = " UNION ALL BY NAME ".join(select_statements)
+        connection.execute(f"CREATE OR REPLACE VIEW view_timeline AS {union_query} ORDER ts")
+
+
 def import_result(evidence: Path, parser: Parser, *, empty: bool) -> str:
     import duckdb
 
-    database = evidence / "work" / "data.duckdb"
+    database = get_database(evidence)
     if empty:
         if database.is_file():
             with duckdb.connect(str(database)) as connection:
