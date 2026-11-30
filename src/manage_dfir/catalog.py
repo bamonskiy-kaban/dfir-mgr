@@ -9,8 +9,11 @@ def _pinned_columns_view(connection, parser, table):
     connection.execute(
         f"""
         CREATE OR REPLACE VIEW {view_name(table)} AS 
-        SELECT *,
-        {projection}
+        SELECT 
+            ts,
+            ts_description,
+            {projection},
+            extra
         FROM {table_name(table)}
         """
     )
