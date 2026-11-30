@@ -22,7 +22,7 @@ def _dissect_compact_table(connection, parser, table):
         'ts',
         'ts_description'
     ]
-    to_exclude = ", ".join(identifier(name) for name in exclude_columns)
+    to_exclude = ", ".join(literal(name) for name in exclude_columns)
 
     connection.execute(
         f"""
