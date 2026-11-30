@@ -119,8 +119,6 @@ PARSERS = {
         "putty.sessions",
         "openvpn.config",
         "wireguard.config",
-        "passwords",
-        "environ",
     ],
 }
 
