@@ -70,7 +70,7 @@ def load_timeline(evidence: Path):
         if not gf_tables:
             raise ValueError(f"No valid timeline tables in DB [{database.as_posix()}]")
 
-        select_statements = [f'SELECT ts, ts_description, {literal(t.replace('gf_', '').replace('_', '.'))} AS type, extra FROM "{t}"' for t in gf_tables]
+        select_statements = [f'SELECT ts, ts_description, {literal(t.replace('gf_', ''))} AS type, extra FROM "{t}"' for t in gf_tables]
         union_query = " UNION ALL BY NAME ".join(select_statements)
         connection.execute(f"CREATE OR REPLACE VIEW view_timeline AS {union_query} ORDER BY ts")
 
