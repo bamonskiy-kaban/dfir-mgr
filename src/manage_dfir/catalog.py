@@ -5,7 +5,7 @@ from .utils import literal, table_name, view_name, get_database
 
 
 def _pinned_columns_view(connection, parser, table):
-    projection = ", ".join(f"extra.{col}" for col in parser.pinned_columns)
+    projection = ", ".join(f"\"extra\" -> '$.{col}'" for col in parser.pinned_columns)
     connection.execute(
         f"""
         CREATE OR REPLACE VIEW {view_name(table)} AS 
