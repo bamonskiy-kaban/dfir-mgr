@@ -16,3 +16,11 @@ def identifier(name: str) -> str:
 
 def literal(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
+
+
+def table_name(table: str) -> str:
+    return f"gf_{table}"
+
+
+def view_name(table: str) -> str:
+    return f"view_{table}"
