@@ -92,7 +92,6 @@ PARSERS = {
         "syslog",
         "lastlog",
         "journal",
-        "securelog",
         "authlog",
         "audit",
         "atop",
